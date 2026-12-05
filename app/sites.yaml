@@ -1,0 +1,12 @@
+sites:
+  - name: Google
+    url: https://google.com
+
+  - name: GitHub
+    url: https://github.com
+
+  - name: Local-Test
+    url: http://127.0.0.1:9999
+
+  - name: Example
+    url: https://example.com  

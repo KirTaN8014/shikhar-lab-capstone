@@ -39,7 +39,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          IMAGE_NAME=ghcr.io/${{ github.repository_owner }}/status-board
+           IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/status-board
 
           docker build \
             -t $IMAGE_NAME:${GITHUB_SHA} \

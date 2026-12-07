@@ -48,7 +48,7 @@ jobs:
       - name: Push Docker image to GHCR
         if: github.event_name == 'push'
         run: |
-          IMAGE_NAME=ghcr.io/${{ github.repository_owner }}/status-board
+          IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/status-board
 
           docker push $IMAGE_NAME:${GITHUB_SHA}
           docker push $IMAGE_NAME:latest      

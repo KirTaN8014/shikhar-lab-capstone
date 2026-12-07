@@ -45,10 +45,14 @@ jobs:
             -t $IMAGE_NAME:${GITHUB_SHA} \
             -t $IMAGE_NAME:latest .
             
-      - name: Push Docker image to GHCR
+      - name: Push commit-tagged image to GHCR
         if: github.event_name == 'push'
         run: |
           IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/status-board
-
           docker push $IMAGE_NAME:${GITHUB_SHA}
-          docker push $IMAGE_NAME:latest      
+
+      - name: Push latest image to GHCR
+        if: github.event_name == 'push'
+        run: |
+          IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/status-board
+          docker push $IMAGE_NAME:latest

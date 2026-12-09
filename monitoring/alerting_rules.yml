@@ -1,0 +1,12 @@
+
+groups:
+  - name: website-alerts
+    rules:
+      - alert: WebsiteDown
+        expr: website_up == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Website {{ $labels.name }} is down"
+          description: "Website {{ $labels.name }} has been unreachable for more than one minute."

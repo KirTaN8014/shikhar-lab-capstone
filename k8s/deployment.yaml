@@ -1,0 +1,63 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: status-board
+  namespace: shikhar-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: status-board
+  template:
+    metadata:
+      labels:
+        app: status-board
+    spec:
+      containers:
+        - name: status-board
+          image: ghcr.io/kirtan8014/status-board:0f30c04a0150baeec112a5c8027e6bd13a47694d
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "128Mi"
+
+    
+          env:
+            - name: CONFIG_FILE
+              value: /app/sites.yaml
+          volumeMounts:
+            - name: config
+              mountPath: /app/sites.yaml
+              subPath: sites.yaml
+              readOnly: true
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+      volumes:
+        - name: config
+          configMap:
+            name: status-board-config

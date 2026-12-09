@@ -1,0 +1,86 @@
+PRE-INJECTION BASELINE
+Documentation correction recorded: 2026-12-09 07:27:10 UTC (original baseline timestamp not captured)
+
+- Kubernetes namespace: shikhar-lab
+- status-board replicas: 2
+- Both pods: 1/1 Running
+- Pod 1: 10.244.0.12
+- Pod 2: 10.244.0.11
+- Prometheus: reachable, version 3.16.0
+- Scrape targets: 8, all up
+- Google: UP
+- GitHub: UP
+- Local-Test: DOWN (known baseline condition)
+- Example: UP
+- Existing WebsiteDown alert: FIRING for Local-Test
+- New status-board failure: not yet observed
+
+TIMELINE CORRECTION
+Timestamp: 2026-12-09 05:57:29 UTC
+
+BASELINE VERIFICATION
+Timestamp: 2026-12-09 06:05:26 UTC
+- Prometheus API: reachable, version 3.16.0
+- Scrape targets: 8, all UP
+- status-board replicas: 2
+- Google, GitHub, Example: UP on both replicas
+- Local-Test: DOWN on both replicas (known baseline)
+- Existing alerts: 2 WebsiteDown alerts for Local-Test
+- No injected failure has been run yet
+]633;E;echo;e7677f46-2f46-4415-a0c4-468585f053e7]633;C
+KUBERNETES BASELINE
+Timestamp: 2026-12-09 06:06:31 UTC
+- Deployment status-board: 2/2 available
+- Both pods: Running and Ready (1/1)
+- No injected failure observed
+
+PRE-FLIGHT PORT-FORWARD CHECK
+Timestamp: 2026-12-09 06:30:33 UTC
+- Deployment: 2/2 available
+- Both pods: Running and Ready
+- Application port-forward: initially unavailable
+- Prometheus port-forward: reachable
+- Existing alerts: Local-Test WebsiteDown (known baseline)
+- Action: restored application port-forward
+- Failure injection: not yet performed
+
+PRE-FLIGHT PORT-FORWARD CHECK
+Timestamp: 2026-12-09 06:32:01 UTC
+- Deployment: 2/2 available
+- Both pods: Running and Ready
+- Application port-forward: initially unavailable
+- Prometheus port-forward: reachable
+- Existing alerts: Local-Test WebsiteDown (known baseline)
+- Action: restored application port-forward
+- Failure injection: not yet performed
+
+FAILURE INJECTION
+Timestamp: 2026-12-09T06:32:09Z
+- Injected failure: status-board Deployment scaled from 2 replicas to 0.
+- Dashboard observation: Exact dashboard state was not captured.
+- Website rows: Exact dashboard website-row state was not captured.
+- Alerts: Exact alert state at injection time was not captured.
+- No mitigation applied yet; failure was investigated before recovery.
+
+INITIAL DIAGNOSIS
+Timestamp: 2026-12-09 06:40:20 UTC
+- Hypothesis: Deployment has been scaled to zero.
+- Evidence: 0 desired replicas, 0 pods, ScalingReplicaSet event from 2 to 0.
+- Mitigation selected: restore two replicas.
+
+SERVICE RECOVERY
+Timestamp: 2026-12-09 06:45:20 UTC
+- Restored Deployment to 2 replicas.
+- Rollout completed successfully.
+- Both pods Running and Ready (1/1).
+- Port-forward re-established.
+- GET /healthz returned: ok
+
+POST-RECOVERY MONITORING VERIFICATION
+Timestamp: Not captured (verification performed after service recovery)
+- Prometheus API: reachable.
+- Both status-board scrape targets: UP (up = 1).
+- Application health endpoint: GET /healthz returned ok.
+- WebsiteDown alert: existing Local-Test baseline condition remained.
+- StatusBoardScrapeTargetsMissing alert: inactive.
+- Recovery confirmed; monitoring scrape targets restored.
